@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent 真实面经雷达"
+  short_description: "采集近 7 天牛客/小红书/掘金/CSDN/海外平台一手单场 AI Agent 真实面经，自动过滤总结帖、商品带货卡与置顶暗广。"
+  default_prompt: "帮我抓取最近 7 天全平台最新的 AI Agent 单场真实面经，严格过滤总结帖与引流暗广并整理成 Markdown。"
