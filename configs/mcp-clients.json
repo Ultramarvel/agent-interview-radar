@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "agent-interview-radar": {
+      "command": "python3",
+      "args": [
+        "/path/to/agent-interview-radar/mcp_server.py"
+      ]
+    }
+  }
+}
