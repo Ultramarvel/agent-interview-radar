@@ -1,8 +1,8 @@
 {
   "name": "agent-interview-radar",
   "displayName": "Agent 真实面经雷达",
-  "version": "1.0.0",
-  "description": "自动采集牛客网、小红书、稀土掘金、CSDN 与海外平台最新一手 AI Agent 单场真实面经（自动过滤总结整理帖、纯感想帖、商品卡带货与评论区置顶暗广），支持按时间水位线增量去重与每日定时归档。",
+  "version": "1.1.0",
+  "description": "多端通用（Antigravity / DeepSeek Harness / ChatGPT / Codex / Claude Code / Cursor）：实时抓取牛客网、小红书、稀土掘金、CSDN 与海外平台近 7 天一手 AI Agent 单场真实面经，内置 5 重反总结/反商品卡/反置顶暗广过滤与零依赖双模 MCP Server。",
   "logo": "assets/logo.svg",
   "author": {
     "name": "Ultramarvel",
