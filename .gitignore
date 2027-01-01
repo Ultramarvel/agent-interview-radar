@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Local runtime state & user data (never commit personal cookies or seen logs)
+seen_posts.json
+cookies.json
+*.local.json
+digests/
+output/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
