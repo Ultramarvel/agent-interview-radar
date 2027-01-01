@@ -1,17 +1,17 @@
 <div align="center">
   <img src="assets/logo.svg" width="88" height="88" alt="Agent Interview Radar Logo" />
   <h1>Agent 真实面经雷达（agent-interview-radar）</h1>
-  <p>跨平台多端通用 AI Agent 一手单场真实面经采集套件：<strong>Agent Skill + 零依赖双模 MCP Server</strong></p>
-  <p>支持 <strong>Antigravity</strong> · <strong>DeepSeek Harness (dsh)</strong> · <strong>ChatGPT</strong> · <strong>OpenAI Codex</strong> · <strong>Claude Code</strong> · <strong>Cursor</strong></p>
+  <p>抓取近 7 天一线 AI Agent 单场真实面经的 <strong>Agent Skill + MCP Server</strong>（纯 Python 标准库，无第三方依赖）</p>
+  <p>适配 <strong>Antigravity</strong> · <strong>DeepSeek Harness (dsh)</strong> · <strong>ChatGPT</strong> · <strong>OpenAI Codex</strong> · <strong>Claude Code</strong> · <strong>Cursor</strong></p>
 </div>
 
 ---
 
-## 为什么做这个项目？
+## 缘起
 
-全网搜“AI Agent 面试题”时，90% 的结果都是几个月前的旧帖、AI 拼凑的“100 道八股汇总”、正文无原题的感想水帖、挂 0.9 元小黄车课程的商品带货帖，以及正文装清纯、把“抽空带几个程序员，留 111”藏在**评论区置顶**里的隐蔽卖课暗广。
+自己备考找 AI Agent 面经时，搜出来的大多是噪声：要么是几个月前的老帖和拼凑出来的“100 道面试题整理”，要么是只写感想不列原题的水帖，还有一些在底部挂 0.9 元引流课、或者在评论区置顶留“关注扣 111 带你入行”的卖课号。
 
-**agent-interview-radar** 通过 **开放 Agent Skill (`SKILL.md`) + 零依赖双模 MCP Server (`stdio` & `Streamable HTTP`)**，让一套纯 Python 3 标准库代码同时运行在几乎所有主流 AI Agent 客户端中：直接对接国内主流技术社区的**站内按最新发布时间排序流**，并叠加 **5 重硬核过滤防线**，只推送最近 7 天内刚出炉、逐条罗列具体面试原题的**个人亲历单场 Agent 真经**。
+这个项目把采集和筛选逻辑做成了一套纯 Python 标准库脚本，并同时封装为开放 `SKILL.md` 和 MCP Server（支持 `stdio` 与 `Streamable HTTP`）。它直接拉取牛客、小红书、掘金、CSDN 的站内最新帖子，按时间窗口和固定规则筛掉总结帖、纯感想、商品卡与置顶引流，只保留近 7 天内有具体原题的单场面试记录，方便在不同 AI 客户端里直接调用。
 
 ---
 
@@ -27,25 +27,25 @@
 
 ---
 
-## 核心特性
+## 主要功能
 
-- **直连站内最新时间流（拒绝数月前的旧帖）**
-  - **牛客网**：直连最新排序搜索流，抓到数小时内刚发的一手大厂面经；
-  - **小红书**：可选接入开源 [`xiaohongshu-cli`](https://github.com/jackwener/xiaohongshu-cli)，按 `--sort latest --type image` 抓最新图文面经；
-  - **稀土掘金 / CSDN**：直连近 7 天最新发布接口；
-  - **海外平台（一亩三分地 / Reddit）& 知乎**：配合近 7 天时间锚点检索 + 底层跳转直链核验，杜绝假链。
-- **5 重硬核过滤防线（全平台一视同仁）**
-  1. **硬性新鲜度 + 水位线递进**：默认仅收**最近 7 天内**发布、且严格晚于上次推送时间水位线的新帖，宁缺毋滥；
-  2. **拒收一切总结 / 整理 / 题库帖**：屏蔽“XX+道全整理”“高频题汇总”“宝典/指南/攻略”“How to prepare”，只收**具体公司/轮次的个人亲历单场记录**；
-  3. **必须罗列具体面试原题**：淘汰纯感想、泛谈方向、纯图无正文及视频帖，禁止将方向提醒改写成考题；
-  4. **拦截视频与商品卡带货**：屏蔽小红书视频帖，检测商品字段 + **评论区商品买家秀“时间倒挂”指纹**（评论早于发帖时间）+ 价格/下单/小黄车关键词；
-  5. **穿透评论区拦截置顶暗广**：自动拉取小红书置顶与作者评论，拦截“抽空带几个 / 留 111 / 遛个 66 / No💰 / 陪跑 / 同款商品 / TaoToken”等暗广，并交由 AI 做二次语义终审。
-- **纯 Python 3 标准库，零第三方依赖**
-  - 包括 `mcp_server.py` 与全部 3 个采集脚本，均仅依赖 **Python 3.10+ 标准库**，Windows / macOS / Linux 通用，无需 `pip install`。
+- **直接拉取站内最新帖子（减少搜索引擎滞后）**
+  - **牛客网**：按发布时间倒序检索，能拿到当天或前一天刚发的面经；
+  - **小红书**：可选接入开源 [`xiaohongshu-cli`](https://github.com/jackwener/xiaohongshu-cli)，通过 `--sort latest --type image` 拉取最新图文面经；
+  - **稀土掘金 / CSDN**：直接调用近 7 天最新文章搜索接口；
+  - **一亩三分地 / Reddit / 知乎**：配合近 7 天时间词检索，并用脚本还原跳转直链，避免摘要里拼错链接。
+- **过滤规则（各平台统一）**
+  1. **只看近期 + 增量水位线**：默认仅保留最近 7 天内发布、且晚于上次推送时间水位线的帖子，宁缺毋滥；
+  2. **过滤总结与整理帖**：跳过“XX 道全整理”“高频题汇总”“宝典/指南/攻略”“How to prepare”等文章，只保留具体公司/轮次的单场面试记录；
+  3. **要求正文有具体原题**：跳过纯感想、备考建议、无正文纯图帖和视频帖，也不把方向总结改写成面试题；
+  4. **拦截带货与商品卡**：排除小红书视频帖，检查商品字段、评论区买家秀（评论时间早于发帖时间）以及价格/下单/小黄车等关键词；
+  5. **检查置顶与作者评论**：拉取小红书置顶和作者首评，过滤“抽空带人 / 扣 111 / 遛个 66 / No💰 / 陪跑 / 同款商品 / TaoToken”等引流内容，再由模型做一次人工语义复核。
+- **零第三方依赖**
+  - `mcp_server.py` 与全部 3 个采集脚本仅使用 Python 3.10+ 标准库，Windows / macOS / Linux 均可直接运行，无需 `pip install`。
 
 ---
 
-## 各平台 1 分钟快速接入指南
+## 接入方式
 
 先将本仓库克隆到任意固定目录（或按下方各平台路径直接克隆）：
 
