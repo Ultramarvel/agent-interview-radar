@@ -1,0 +1,25 @@
+# DeepSeek Harness (dsh) — MCP 挂载示例配置（cordis.yml / profile patch）
+# 官方客户端包：@deepseek-ai/dsh-mcp-client
+# 挂载成功后，模型可直接调用：
+#   - mcp__agent_interview_radar__fetch_fresh_interviews
+#   - mcp__agent_interview_radar__fetch_xiaohongshu_interviews
+#   - mcp__agent_interview_radar__resolve_redirect_urls
+#   - mcp__agent_interview_radar__get_filter_rules
+
+plugins:
+  # 方式 1（推荐）：本机 stdio 模式（支持牛客 / 掘金 / CSDN + 本机扫码小红书）
+  ~mcp-client:agent_interview_radar:
+    name: agent_interview_radar
+    transport: stdio
+    command: python3
+    args:
+      - /path/to/agent-interview-radar/mcp_server.py
+
+  # 方式 2（可选）：Streamable HTTP 模式（适合远程部署或容器化 DeepSeek Harness）
+  # 先运行: python3 /path/to/agent-interview-radar/mcp_server.py --http --port 8765 --token YOUR_TOKEN
+  # ~mcp-client:agent_interview_radar_http:
+  #   name: agent_interview_radar
+  #   transport: http
+  #   url: http://127.0.0.1:8765/mcp
+  #   headers:
+  #     Authorization: Bearer YOUR_TOKEN
