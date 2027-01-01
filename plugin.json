@@ -1,0 +1,18 @@
+{
+  "name": "agent-interview-radar",
+  "displayName": "Agent 真实面经雷达",
+  "version": "1.0.0",
+  "description": "自动采集牛客网、小红书、稀土掘金、CSDN 与海外平台最新一手 AI Agent 单场真实面经（自动过滤总结整理帖、纯感想帖、商品卡带货与评论区置顶暗广），支持按时间水位线增量去重与每日定时归档。",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Ultramarvel",
+    "url": "https://github.com/Ultramarvel"
+  },
+  "homepage": "https://github.com/Ultramarvel/agent-interview-radar",
+  "repository": "https://github.com/Ultramarvel/agent-interview-radar",
+  "suggestedPrompts": [
+    "帮我抓取最近 7 天全平台最新的 AI Agent 单场真实面经",
+    "帮我配置每天定时抓取 Agent 真实面经并保存到本地文件夹",
+    "帮我接入小红书 xiaohongshu-cli 并完成本地扫码登录"
+  ]
+}
