@@ -16,6 +16,18 @@
 
 ---
 
+## 生成效果预览
+
+每次运行会自动落盘一份按日期命名的 Markdown 汇总（完整示例见 [`examples/2027-01-01.md`](examples/2027-01-01.md)），并同步维护同目录的 `seen_posts.json` 去重与时间水位线账本。
+
+文件顶部会给出**硬性近 7 天时效窗口**下的各平台收录数、更新后的精确水位线，以及牛客实时最新流抓取结果——能直接拿到当天上午刚发的一手单场面经：
+
+<p align="center">
+  <img src="assets/preview-overview.png" width="92%" alt="生成文件概览与牛客实时最新流截图" />
+</p>
+
+---
+
 ## 全平台兼容性矩阵
 
 | 客户端 / 平台 | 推荐接入方式 | 配置文件 / 命令 | 说明 |
@@ -43,6 +55,12 @@
   5. **检查置顶与作者评论**：拉取小红书置顶和作者首评，过滤“抽空带人 / 扣 111 / 遛个 66 / No💰 / 陪跑 / 同款商品 / TaoToken”等引流内容，再由模型做一次人工语义复核。
 - **零第三方依赖**
   - `mcp_server.py` 与全部 3 个采集脚本仅使用 Python 3.10+ 标准库，Windows / macOS / Linux 均可直接运行，无需 `pip install`。
+
+经过过滤后，掘金 / CSDN 批次里大量 `TaoToken` 软广与总结帖会被自动挡掉，只留下带完整逐条原题的单场复盘（如字节 60 分钟 47 问、抖音电商一二三面）和近 7 天海外真实帖，并在报告末尾自动归纳出**今日高频考点 Top 3 小结**：
+
+<p align="center">
+  <img src="assets/preview-summary.png" width="92%" alt="掘金 CSDN 海外面经及今日高频考点 Top 3 小结截图" />
+</p>
 
 ---
 
@@ -144,6 +162,12 @@ ChatGPT 支持通过 **Streamable HTTP MCP** 连接外部工具服务：
    ```
 3. 登录态仅保存在本机 `~/.xiaohongshu-cli/cookies.json`，**切勿分享给他人**。Cookie 默认有效期约 7 天，过期后重新执行一次 `xhs login --qrcode` 即可续期，期间不影响其他平台正常抓取。
 
+开启后，脚本会自动筛掉视频帖、挂 0.9 元引流课商品卡的笔记以及评论区置顶收徒暗广，仅保留近 48 小时内含具体原题的一线面经（下为生成文件中的小红书章节实拍）：
+
+<p align="center">
+  <img src="assets/preview-xiaohongshu.png" width="92%" alt="小红书近 48 小时真实面经过滤结果截图" />
+</p>
+
 ---
 
 ## 目录结构
@@ -152,7 +176,13 @@ ChatGPT 支持通过 **Streamable HTTP MCP** 连接外部工具服务：
 agent-interview-radar/
 ├── plugin.json                                     # Antigravity 原生插件清单
 ├── mcp_server.py                                   # 零依赖双模 MCP Server（stdio + Streamable HTTP）
-├── assets/logo.svg                                 # 插件图标
+├── assets/
+│   ├── logo.svg                                    # 插件图标
+│   ├── preview-overview.png                        # 生成文件截图：概览表与牛客实时最新流
+│   ├── preview-xiaohongshu.png                     # 生成文件截图：小红书 5 重过滤实拍
+│   └── preview-summary.png                         # 生成文件截图：掘金/CSDN/海外与高频考点小结
+├── examples/
+│   └── 2027-01-01.md                               # 完整每日生成报告样例
 ├── configs/
 │   ├── deepseek-harness.yml                        # DeepSeek Harness (dsh) 挂载示例
 │   └── mcp-clients.json                            # Codex / Claude / Cursor 通用 MCP 配置
